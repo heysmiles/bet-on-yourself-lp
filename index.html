@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bet on Yourself V2</title>
+<meta name="claude:search" content="Landing page for Stan's Bet on Yourself campaign. It opens on black with the words Bet on Yourself, which split to the corners as a film window grows to full screen. Scrolling raises a glassy purple 3D diamond from the bottom of the screen that refracts the film, grows past the edges and clears from its centre onto a bone section with a headline, the prize line, a dominoes image and a Start now button. A black details section then rises with a fluid edge and holds the challenge FAQ as toggles: how to enter, what is required, posting, prize and judging. Scroll-driven campaign page, cinematic hero, ring wipe transition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,850&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: ink hero with full-bleed film, Archivo capitals (width 62, weight 850), DM Sans for reading,
+   one purple phrase, glass pill buttons, square corners. Rings use the extended purple palette. */
+:root{--ink:#08070B;--bone:#EFEBE4;--purple:#6355FF;--violet:#6C3CE0;--night:#2B1458;--haze:#B8A4F2;--smoke:#6E6A75;
+  --pad:clamp(16px,2.2vw,40px);--ease:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+html.lock,html.lock body{overflow:hidden}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--bone);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.d{font-family:"Archivo","Archivo Black","Arial Narrow",sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62,"wght" 850;font-weight:850;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:relative;height:220vh;z-index:1}
+.hero{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ink)}
+.film{position:absolute;inset:0;clip-path:inset(0 0 round 0);will-change:clip-path}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(90% 70% at 0% 0%,rgba(8,7,11,.62),transparent 60%),
+  radial-gradient(90% 70% at 100% 100%,rgba(8,7,11,.66),transparent 60%),
+  linear-gradient(rgba(8,7,11,.16),rgba(8,7,11,.16))}
+.word{position:absolute;font-size:clamp(46px,12vw,224px);white-space:nowrap;color:var(--bone);will-change:transform;z-index:2}
+.word i{display:block;font-style:normal}
+.w1{left:var(--pad);top:calc(var(--pad) + .04em)}
+.w2{right:var(--pad);bottom:calc(var(--pad) - .02em)}
+.ui{position:absolute;z-index:3;transition:opacity 1s var(--out),transform 1.2s var(--out)}
+.pre .ui{opacity:0;transform:translateY(10px)}
+.pre .film{opacity:0}
+.pre .word i{opacity:0}
+.tag{left:var(--pad);bottom:var(--pad);max-width:19em;font-size:clamp(15px,1.25vw,19px);line-height:1.3;font-weight:500}
+.tag p{margin-bottom:18px;text-wrap:balance}
+.cue{right:var(--pad);top:var(--pad);font-size:13px;font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:10px;opacity:.9}
+.cue b{display:block;width:1px;height:34px;background:linear-gradient(var(--bone),transparent);animation:drip 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font:700 16px "DM Sans",sans-serif;color:#fff;
+  background:rgba(255,255,255,.10);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.14);transition:background .35s,transform .5s var(--out)}
+.btn:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px;transition:transform .5s var(--out)}
+.btn:hover svg{transform:translateX(4px)}
+.btn.sm{height:44px;padding:0 20px;font-size:15px;border:0;cursor:pointer}.btn.sm:hover svg{transform:rotate(-60deg)}
+.btn.ink{color:var(--ink);background:rgba(8,7,11,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(8,7,11,.16)}
+.btn.ink:hover{background:rgba(8,7,11,.15)}
+@media (max-width:640px){.tag{bottom:calc(var(--pad) + 22vw)}.w2{bottom:var(--pad)}}
+</style>
+<div class="stage">
+  <section class="hero pre" id="hero" aria-label="Bet on Yourself">
+    <div class="film" id="film">
+      <video id="vid" src="film.mp4" poster="poster.jpg" muted loop playsinline preload="auto"></video>
+    </div>
+    <h1 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Bet on Yourself</h1>
+    <div class="word d w1" id="w1" aria-hidden="true"><i>Bet on</i></div>
+    <div class="word d w2" id="w2" aria-hidden="true"><i>Yourself</i></div>
+    <div class="ui cue" aria-hidden="true"><span>Scroll</span><b></b></div>
+    <div class="ui tag">
+      <button class="btn sm" id="replay" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5v3h3"/></svg> Replay opening</button>
+    </div>
+  </section>
+</div>
+
+<div id="veil" aria-hidden="true" style="position:fixed;inset:0;z-index:2;background:#EFEBE4;pointer-events:none;display:none"></div>
+<canvas id="rings" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:none"></canvas>
+
+<style>
+.next{position:relative;z-index:3;margin-top:-100vh;background:var(--bone);color:var(--ink);text-align:center;padding:24vh var(--pad) 0;will-change:clip-path}
+.chip{display:inline-flex;height:30px;align-items:center;padding:0 14px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(8,7,11,.07);box-shadow:inset 0 0 0 1px rgba(8,7,11,.12);margin-bottom:22px}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--purple);margin-right:8px}
+.h{font-size:clamp(44px,8.4vw,150px)}
+.h span{display:block}
+.h .p{color:var(--purple)}
+.h.rot{font-size:clamp(34px,7.4vw,132px)}
+.h .l1{white-space:nowrap}
+.h .slot{display:inline-block;position:relative;vertical-align:top;height:.84em;perspective:700px;transition:width .75s var(--out)}
+.h .slot.blk{display:block}
+.h .slot{color:var(--purple)}
+.h .slot i{display:block;font-style:normal;position:absolute;left:50%;top:0;white-space:nowrap;opacity:0;transform:translateX(-50%) rotateX(-88deg);transform-origin:50% 50% -.42em;transition:transform .75s var(--out),opacity .4s;backface-visibility:hidden}
+.h .slot i.on{opacity:1;transform:translateX(-50%) rotateX(0deg)}
+.h .slot i.out{opacity:0;transform:translateX(-50%) rotateX(88deg)}
+.prize{font-size:clamp(18px,1.7vw,24px);line-height:1.35;font-weight:500;margin:clamp(22px,3vw,40px) auto 0;max-width:30em;text-wrap:balance}
+.prize b{font-weight:700}
+.btn.top{margin-top:clamp(24px,2.4vw,32px)}
+.fine{font-size:14px;line-height:1.4;color:var(--smoke);margin-top:12px}
+.fig{margin:clamp(48px,6vw,88px) auto 0;width:min(760px,100%);overflow:hidden;aspect-ratio:1000/814;background:var(--purple)}
+.fig{position:relative}
+.fig figcaption{position:absolute;left:clamp(16px,3.2vw,34px);top:clamp(16px,3.2vw,34px);color:#fff;font-size:clamp(30px,5.4vw,72px);text-align:left;z-index:1}
+.fig img{display:block;width:100%;height:112%;object-fit:cover;will-change:transform}
+.close{padding:clamp(96px,13vw,200px) 0 calc(clamp(20px,2.6vw,40px) + 26vh)}
+.h.one{font-size:clamp(30px,7.6vw,140px);white-space:nowrap}
+.close{--g:clamp(20px,2.5vw,38px)}
+.how{font-size:clamp(20px,3vw,50px);margin-top:var(--g)}
+.how span{display:block}
+.how .p{color:var(--purple);font-size:clamp(30px,5.2vw,92px);margin-bottom:var(--g)}
+.how .m{color:var(--smoke)}
+.close .btn{margin-top:clamp(32px,3.6vw,56px)}
+.foot{display:flex;justify-content:space-between;gap:16px;padding:18px 0 22px;border-top:1px solid var(--ln);font-size:13px;color:rgba(239,235,228,.55);text-align:left;position:relative}
+.rv{opacity:0;transform:translateY(.5em);transition:opacity 1s var(--out),transform 1.3s var(--out);transition-delay:calc(var(--i,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+.norm .rv{opacity:1;transform:none}
+</style>
+<section class="next" id="next">
+  <h2 class="h d rot" id="rot" aria-label="From &ldquo;someday&rdquo; to real business. From audience to revenue. From idea to Founder. From Creator to Entrepreneur.">
+    <span class="rv l1" style="--i:1" aria-hidden="true">From <span class="slot" id="sa"><i class="on">&ldquo;someday&rdquo;</i><i>audience</i><i>idea</i><i>Creator</i></span></span>
+    <span class="rv l1" style="--i:2" aria-hidden="true">to <span class="slot" id="sb"><i class="on">real business</i><i>revenue</i><i>Founder</i><i>Entrepreneur</i></span></span>
+  </h2>
+  <p class="prize rv" style="--i:4">Text us your bet, join the community, and post your progress. One winner gets their full salary paid for a year <b>($120k)</b>.</p>
+  <p class="fine rv" style="--i:5">Full details and entry rules below.</p>
+  <a class="btn ink rv top" style="--i:6" href="#start">Start now <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+  <figure class="fig rv" id="fig"><img id="dom" src="dominoes.jpg" alt="A row of white dominoes on a Stan purple field, the first few falling"><figcaption class="d">Build your<br>own path</figcaption></figure>
+  <div class="close" id="start">
+    <h2 class="h d rv one">How does it work?</h2>
+    <p class="how d">
+      <span class="rv p" style="--i:1">Set a business goal</span>
+      <span class="rv m" style="--i:2">We help you</span>
+      <span class="rv m" style="--i:3">build toward it</span>
+    </p>
+    <a class="btn ink rv" style="--i:4" href="#start">Start now <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+  </div>
+</section>
+
+<style>
+.deep{--ln:rgba(239,235,228,.14);position:relative;z-index:4;background:var(--ink);color:var(--bone);padding:clamp(40px,6vw,90px) var(--pad) 0}
+.wave{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:26vh;display:block;pointer-events:none}
+.wave path{fill:var(--ink)}
+.rails{position:absolute;inset:0;pointer-events:none}
+.rails b{position:absolute;top:0;bottom:0;width:1px;background:var(--ln)}
+.rails b:nth-child(1){left:var(--pad)}.rails b:nth-child(2){left:var(--split)}.rails b:nth-child(3){right:var(--pad)}
+.rails i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--bone);opacity:.7;margin:-2px 0 0 -2px}
+.rails i:nth-of-type(1){left:var(--pad);top:clamp(40px,6vw,90px)}.rails i:nth-of-type(2){left:calc(100% - var(--pad));top:clamp(40px,6vw,90px)}
+.rails i:nth-of-type(3){left:var(--split);top:38%}.rails i:nth-of-type(4){left:var(--pad);top:64%}.rails i:nth-of-type(5){left:calc(100% - var(--pad));top:82%}
+.deep{--split:calc(var(--pad) + (100% - 2*var(--pad))*.34)}
+.dgrid{position:relative;display:grid;grid-template-columns:34% 1fr;min-height:60vh}
+.side{padding:0 clamp(18px,2.4vw,40px) 60px clamp(18px,2vw,32px)}
+.side>div{position:sticky;top:clamp(28px,5vw,72px)}
+.eye{font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px;color:rgba(239,235,228,.7)}
+.eye::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--purple)}
+.side p.s{font-size:15px;line-height:1.45;color:rgba(239,235,228,.62);margin-top:18px;max-width:22em}
+.dates{list-style:none;padding:0;margin-top:clamp(28px,4vw,56px);font-size:14px}
+.dates li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--ln);color:rgba(239,235,228,.62)}
+.dates li b{color:var(--bone);font-weight:500}
+.main{padding:0 clamp(18px,2vw,32px) clamp(80px,10vw,150px) clamp(22px,4vw,72px);min-width:0}
+.dh{font-size:clamp(40px,6.6vw,118px);margin-bottom:clamp(44px,6vw,96px)}
+.dh span{display:inline-block;white-space:pre}
+.note{font-size:13px;color:rgba(239,235,228,.5);margin:-28px 0 44px}
+.grp{margin-bottom:clamp(40px,5vw,72px)}
+.gl{font-size:13px;font-weight:500;color:rgba(239,235,228,.55);display:flex;gap:14px;padding-bottom:14px}
+.gl span{color:rgba(239,235,228,.35);font-variant-numeric:tabular-nums}
+.qa{border-top:1px solid var(--ln);position:relative}
+.grp .qa:last-child{border-bottom:1px solid var(--ln)}
+.q{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%;padding:clamp(18px,1.7vw,24px) 0;font:500 clamp(18px,1.55vw,23px)/1.25 "DM Sans",sans-serif;color:var(--bone);transition:color .3s}
+.q:focus-visible{outline:2px solid #9188FF;outline-offset:4px}
+.q i{position:relative;flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(239,235,228,.28);transition:background .35s,box-shadow .35s,transform .6s var(--out)}
+.q i::before,.q i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:var(--bone);transition:transform .6s var(--out)}
+.q i::after{transform:rotate(90deg)}
+.q:hover i{box-shadow:inset 0 0 0 1px rgba(239,235,228,.6)}
+.q[aria-expanded=true] i{background:var(--purple);box-shadow:none;transform:rotate(180deg)}
+.q[aria-expanded=true] i::after{transform:rotate(0deg)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--out)}
+.a>div{overflow:hidden;min-height:0}
+.q[aria-expanded=true]+.a{grid-template-rows:1fr}
+.ai{padding:0 54px clamp(20px,2vw,28px) 0;max-width:40em;font-size:clamp(15px,1.15vw,17px);line-height:1.55;color:rgba(239,235,228,.72);opacity:0;transform:translateY(-6px);transition:opacity .45s,transform .6s var(--out)}
+.q[aria-expanded=true]+.a .ai{opacity:1;transform:none;transition-delay:.08s}
+.ai p+p,.ai ul+p,.ai p+ul{margin-top:10px}
+.ai ul{list-style:none;padding:0}
+.ai li{position:relative;padding:5px 0 5px 18px}
+.ai li::before{content:"";position:absolute;left:2px;top:.95em;width:4px;height:4px;border-radius:50%;background:rgba(239,235,228,.5)}
+.ai b{color:var(--bone);font-weight:700}
+.tbc{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;color:#9188FF;box-shadow:inset 0 0 0 1px rgba(145,136,255,.55);vertical-align:.12em;margin:0 2px}
+@media (max-width:820px){.dgrid{grid-template-columns:1fr}.deep{--split:var(--pad)}.side>div{position:static}.side{padding:0 14px 44px}.main{padding:0 14px 80px}.rails b:nth-child(2),.rails i:nth-of-type(3){display:none}.ai{padding-right:0}}
+</style>
+<section class="deep" id="details" aria-labelledby="dh">
+  <svg class="wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="wave" d="M0,100 L100,100 Z"/></svg>
+  <div class="rails" aria-hidden="true"><b></b><b></b><b></b><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="dgrid">
+    <aside class="side"><div>
+      <p class="eye">Details</p>
+      <p class="s">How to enter, what to post, the prize and how the winner is picked.</p>
+      <ul class="dates">
+        <li><b>Jan 19</b><span>Entry opens</span></li>
+        <li><b>Feb 21</b><span>Entry closes</span></li>
+        <li><b>Feb 28</b><span>Last progress post</span></li>
+      </ul>
+    </div></aside>
+    <div class="main">
+      <h2 class="dh d" id="dh">All the details you need</h2>
+      <p class="note">Working draft. Items marked <span class="tbc">To confirm</span> are waiting on final rules.</p>
+      <div class="grp"><p class="gl"><span>01</span>The basics</p>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a1"><span>What is Bet on Yourself?</span><i aria-hidden="true"></i></button><div class="a" id="a1" role="region"><div><div class="ai"><p>Pick one measurable goal to hit by Feb 28. Build toward it in public and post your progress six times. One finisher wins a year&rsquo;s salary to go all in on their bet.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a2"><span>Who is it for?</span><i aria-hidden="true"></i></button><div class="a" id="a2" role="region"><div><div class="ai"><p>Anyone can join. It is built for people serious about finally starting their business: coaches, consultants, creators, experts and people building on the side.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a3"><span>What are the key dates?</span><i aria-hidden="true"></i></button><div class="a" id="a3" role="region"><div><div class="ai"><ul><li><b>Jan 19</b> Entry opens.</li><li><b>Feb 21</b> Entry closes.</li><li><b>Feb 28</b> Last progress post. The challenge closes.</li><li><b>After Feb 28</b> The winner is picked and flown to LA. <span class="tbc">To confirm</span> announcement date.</li></ul></div></div></div></div>
+      </div>
+      <div class="grp"><p class="gl"><span>02</span>Entering</p>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a4"><span>How do I enter?</span><i aria-hidden="true"></i></button><div class="a" id="a4" role="region"><div><div class="ai"><p>Text BET to Stanley <span class="tbc">To confirm</span> number, or enter on stan.com. Stanley helps you set your goal and starts your first post with you.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a5"><span>What&rsquo;s required?</span><i aria-hidden="true"></i></button><div class="a" id="a5" role="region"><div><div class="ai"><ul><li>One bet: a measurable goal you can show progress on by Feb 28.</li><li>Six public progress posts toward it, the last one up by Feb 28.</li><li>Each post&rsquo;s link texted to Stanley, so it counts.</li><li>The terms accepted, through a link Stanley texts you when you enroll.</li></ul>All six posts are required to be in the running for the prize.</div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a6"><span>Can I join after Jan 19?</span><i aria-hidden="true"></i></button><div class="a" id="a6" role="region"><div><div class="ai"><p>Yes. Entry is rolling from Jan 19 until it closes on Feb 21. One post counts per day, so someone who joins on Feb 21 can still finish by Feb 28.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a7"><span>Do I need a Stan account or a paid plan?</span><i aria-hidden="true"></i></button><div class="a" id="a7" role="region"><div><div class="ai"><p>No. Texting BET enrolls you with Stanley, free for the six weeks of the challenge, with usage limits. If you already pay for Stanley, you keep your plan. After the challenge, keeping Stanley is a paid plan.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a8"><span>Who is eligible?</span><i aria-hidden="true"></i></button><div class="a" id="a8" role="region"><div><div class="ai"><p>Age, country and other eligibility terms are being finalized and will be in the official rules. <span class="tbc">To confirm</span></p></div></div></div></div>
+      </div>
+      <div class="grp"><p class="gl"><span>03</span>Your bet</p>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a9"><span>What counts as a bet?</span><i aria-hidden="true"></i></button><div class="a" id="a9" role="region"><div><div class="ai"><p>One measurable milestone you can show progress on by Feb 28. Two kinds of bets count: building an audience or building a business. Your first $1K, your first 10 customers, a launch, or your first 1,000 followers all work.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a10"><span>What if my goal isn&rsquo;t measurable?</span><i aria-hidden="true"></i></button><div class="a" id="a10" role="region"><div><div class="ai"><p>Stanley will tell you and help you reword it. Sign-up shows examples, so nobody gets stuck on what to pick.</p></div></div></div></div>
+      </div>
+      <div class="grp"><p class="gl"><span>04</span>Progress posts</p>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a11"><span>What do I post, and where?</span><i aria-hidden="true"></i></button><div class="a" id="a11" role="region"><div><div class="ai"><p>Six progress posts toward your bet, on your own Instagram, LinkedIn or X. TikTok isn&rsquo;t supported. Any public post counts. No hashtag or tag is required.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a12"><span>How do my posts get counted?</span><i aria-hidden="true"></i></button><div class="a" id="a12" role="region"><div><div class="ai"><p>Text Stanley the link to each post. One post counts per day at most. A post stops counting if it is deleted or made private.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a13"><span>Is there a weekly schedule?</span><i aria-hidden="true"></i></button><div class="a" id="a13" role="region"><div><div class="ai"><p>The programming is weekly and the posting is on your own timeline. Every week brings a playbook, a suggested post prompt, live sessions, office hours and community groups. Use as much or as little as you like. The six suggested prompts: make your bet, tell your story, find your people, give value, provide a solution, reflect and refine.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a14"><span>What is the Stan Wall?</span><i aria-hidden="true"></i></button><div class="a" id="a14" role="region"><div><div class="ai"><p>A public page on stan.com that shows entrants&rsquo; bets and progress posts, with a live counter. A person reviews every profile before it goes live, and you can opt out.</p></div></div></div></div>
+      </div>
+      <div class="grp"><p class="gl"><span>05</span>Support</p>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a15"><span>What do I get for joining?</span><i aria-hidden="true"></i></button><div class="a" id="a15" role="region"><div><div class="ai"><ul><li>Everyone gets Stanley&rsquo;s texts, help with content and with building an online business, and the live sessions.</li><li>Community members get daily tactics and a community group.</li><li>Every finisher gets a public before-and-after, a recap, and a spot on the Wall.</li></ul></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a16"><span>What does Stanley do?</span><i aria-hidden="true"></i></button><div class="a" id="a16" role="region"><div><div class="ai"><p>Stanley is the entry point and your coach over text. It takes your BET text, helps you set a measurable goal, drafts your first post with you, logs every post link you send, and offers an optional daily suggestion.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a17"><span>How often will Stanley text me?</span><i aria-hidden="true"></i></button><div class="a" id="a17" role="region"><div><div class="ai"><p>At most one proactive text a day, with quiet hours respected. The daily suggestion can be turned off on its own.</p></div></div></div></div>
+      </div>
+      <div class="grp"><p class="gl"><span>06</span>Prize and judging</p>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a18"><span>What is the prize?</span><i aria-hidden="true"></i></button><div class="a" id="a18" role="region"><div><div class="ai"><p>$120K, paid as $10K a month for 12 months: a year&rsquo;s salary. The biggest thing that stops people from taking the leap is supporting themselves and their families. A salary removes that barrier.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a19"><span>How is the winner picked?</span><i aria-hidden="true"></i></button><div class="a" id="a19" role="region"><div><div class="ai"><p>Posting all six is the requirement to be in the running. From the finishers, Stan picks the one it would most confidently bet on to succeed long term, measured against where they started, not their follower count.</p><ul><li><b>25%</b> Business progress</li><li><b>25%</b> Feasibility</li><li><b>20%</b> Follow-through</li><li><b>15%</b> Courage</li><li><b>15%</b> Content quality</li></ul><p>The panel is the Bet on Yourself team with Stan&rsquo;s founders, John Hu and Vitalii Dodonov.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a20"><span>How is progress verified?</span><i aria-hidden="true"></i></button><div class="a" id="a20" role="region"><div><div class="ai"><p>Your six public posts are the record, along with numbers Stan can measure directly, like follower counts or sales through Stan Store. The winner is fully vetted before the announcement: an eligibility check and a signed affidavit.</p></div></div></div></div>
+        <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a21"><span>Where are the official rules?</span><i aria-hidden="true"></i></button><div class="a" id="a21" role="region"><div><div class="ai"><p>The full official rules will be linked here before entry opens. <span class="tbc">To confirm</span> link.</p></div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Bet on Yourself</span><span>Stan</span></div>
+</section>
+
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement, hero=document.getElementById('hero'), film=document.getElementById('film'),
+      vid=document.getElementById('vid'), w1=document.getElementById('w1'), w2=document.getElementById('w2'),
+      next=document.getElementById('next'), cv=document.getElementById('rings'), veil=document.getElementById('veil'),
+      dom=document.getElementById('dom'), fig=document.getElementById('fig');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function play(){var p=vid.play();if(p&&p.catch)p.catch(function(){});}
+
+  /* ---------- Reveal on scroll ---------- */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  /* ---------- Details: toggles and heading words ---------- */
+  document.querySelectorAll('.q').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true');});});
+  var dh=document.getElementById('dh'), deep=document.getElementById('details'), wave=document.getElementById('wave'), words=[];
+  dh.textContent.trim().split(/\s+/).forEach(function(w,i,arr){var sp=document.createElement('span');sp.textContent=w+(i<arr.length-1?' ':'');words.push(sp);});
+  dh.setAttribute('aria-label',dh.textContent.trim());dh.textContent='';words.forEach(function(sp){sp.setAttribute('aria-hidden','true');dh.appendChild(sp);});
+
+  /* ---------- Rotating headline: the two words roll over together ---------- */
+  (function(){
+    var sa=document.getElementById('sa'), sb=document.getElementById('sb'), A=sa.children, B=sb.children, k=0;
+    function fit(){sa.style.width=A[k].offsetWidth+'px';sb.style.width=B[k].offsetWidth+'px';}
+    fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    if(reduce)return;
+    function swap(L,from,to){L[from].className='out';L[to].className='on';setTimeout(function(){if(L[from].className==='out')L[from].className='';},800);}
+    setInterval(function(){if(document.hidden)return;var n=(k+1)%A.length;swap(A,k,n);swap(B,k,n);k=n;fit();},2800);
+  })();
+
+  if(reduce){hero.classList.remove('pre');document.body.classList.add('norm');next.style.marginTop='0';document.querySelector('.stage').style.height='auto';return;}
+
+  /* ---------- Opening: centre, split, corners, film window ---------- */
+  var E='cubic-bezier(.76,0,.24,1)';
+  var anims=[],timers=[];
+  function later(f,ms){timers.push(setTimeout(f,ms));}
+  function intro(){
+    anims.forEach(function(x){x.cancel();});anims=[];timers.forEach(clearTimeout);timers=[];
+    var vw=innerWidth, vh=hero.clientHeight, a=w1.getBoundingClientRect(), b=w2.getBoundingClientRect();
+    var fs=parseFloat(getComputedStyle(w1).fontSize), fit=(vw*.92)/(a.width+fs*.24+b.width);
+    if(fit<1){w1.style.fontSize=w2.style.fontSize=(fs*fit)+'px';a=w1.getBoundingClientRect();b=w2.getBoundingClientRect();}
+    var gap=parseFloat(getComputedStyle(w1).fontSize)*.24, total=a.width+gap+b.width, x0=(vw-total)/2;
+    var ay=(vh-a.height)/2-a.top, by=(vh-b.height)/2-b.top;
+    var A1='translate('+(x0-a.left)+'px,'+ay+'px)', A2='translate('+(x0+a.width+gap-b.left)+'px,'+by+'px)';
+    var B1='translate(0px,'+ay+'px)', B2='translate(0px,'+by+'px)', C='translate(0px,0px)';
+    var T=4300, o={duration:T,fill:'both'};
+    anims.push(w1.animate([{transform:A1,offset:0,easing:E},{transform:A1,offset:.30,easing:E},{transform:B1,offset:.53,easing:E},{transform:B1,offset:.60,easing:E},{transform:C,offset:1}],o));
+    anims.push(w2.animate([{transform:A2,offset:0,easing:E},{transform:A2,offset:.30,easing:E},{transform:B2,offset:.53,easing:E},{transform:B2,offset:.60,easing:E},{transform:C,offset:1}],o));
+    [w1,w2].forEach(function(w,i){
+      anims.push(w.firstElementChild.animate([{opacity:0,filter:'blur(14px)',transform:'translateY(.16em)'},{opacity:1,filter:'blur(0px)',transform:'translateY(0)'}],
+        {duration:1100,delay:150+i*260,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}));
+    });
+    hero.classList.remove('pre');
+    document.querySelectorAll('.ui').forEach(function(u){u.style.opacity=0;u.style.transform='translateY(10px)';});
+    var s=T*.60;
+    vid.pause();
+    later(function(){try{vid.currentTime=0;}catch(e){}play();},s-200);
+    anims.push(film.animate([
+      {clipPath:'inset(44% 43% round 24vh)',opacity:0,offset:0},
+      {clipPath:'inset(40% 39% round 24vh)',opacity:1,offset:.12},
+      {clipPath:'inset(1.2% 0.8% round 3vh)',opacity:1,offset:.86},
+      {clipPath:'inset(0% 0% round 0vh)',opacity:1,offset:1}],{duration:T-s+250,delay:s,easing:E,fill:'both'}));
+    anims.push(vid.animate([{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:T-s+900,delay:s,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}));
+    later(function(){
+      root.classList.remove('lock');
+      document.querySelectorAll('.ui').forEach(function(u,i){setTimeout(function(){u.style.opacity='';u.style.transform='';},i*140);});
+      startLenis();
+    },T+150);
+  }
+  root.classList.add('lock');scrollTo(0,0);
+  var started=false,ready=false;
+  function go(){if(started||!ready||document.visibilityState!=='visible')return;started=true;requestAnimationFrame(intro);}
+  function arm(){ready=true;go();}
+  document.addEventListener('visibilitychange',go);
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(arm);}setTimeout(arm,1400);
+  document.getElementById('replay').addEventListener('click',function(){
+    if(lenis){lenis.scrollTo(0,{immediate:true});lenis.stop();}
+    scrollTo(0,0);root.classList.add('lock');intro();
+  });
+
+  /* ---------- Smooth wheel scrolling (falls back to native) ---------- */
+  var lenis=null;
+  function startLenis(){
+    if(lenis){lenis.start();return;}
+    if(!window.Lenis||matchMedia('(pointer:coarse)').matches)return;
+    try{lenis=new Lenis({duration:1.25,easing:function(t){return 1-Math.pow(1-t,4);},anchors:true});}catch(e){lenis=null;}
+  }
+
+  /* ---------- Diamond: a ray-traced brilliant-cut gem that rises from the bottom edge, refracts the film and clears from its centre onto the next section ---------- */
+  var W=0,H=0,dpr=1,cur=0,shown=false;
+  var gl=null,prog,U={},tex,nVerts=0,VERTS=[],NPL=57;
+  (function build(){
+    var D=Math.PI/180,i,th=34.5*D,ph=40.75*D,tr=.57,c8=Math.cos(22.5*D),rs=.76,rl=.26;
+    var yT=Math.tan(th)*(1-tr),yS=Math.tan(th)*(1-rs*c8),yL=-Math.tan(ph)*(1-rl*c8),C=[0,-Math.tan(ph),0];
+    function pt(r,deg,y){return [Math.cos(deg*D)*r,y,Math.sin(deg*D)*r];}
+    var T=[],S=[],Lw=[],G=[];
+    for(i=0;i<8;i++){T.push(pt(tr,i*45,yT));S.push(pt(rs,i*45+22.5,yS));Lw.push(pt(rl,i*45+22.5,yL));}
+    for(i=0;i<16;i++)G.push(pt(1,i*22.5,0));
+    var F=[T.slice()];
+    for(i=0;i<8;i++){var j=(i+1)%8,h=(i+7)%8,g0=G[2*i],g1=G[2*i+1],g2=G[(2*i+2)%16];
+      F.push([T[i],T[j],S[i]]);            /* star */
+      F.push([T[i],S[i],g0,S[h]]);         /* bezel */
+      F.push([S[i],g1,g0]);F.push([S[i],g2,g1]);   /* upper girdle */
+      F.push([g0,Lw[i],C,Lw[h]]);          /* pavilion main */
+      F.push([Lw[i],g0,g1]);F.push([Lw[i],g1,g2]); /* lower girdle */
+    }
+    VERTS=T.concat(S,Lw,G,[C]);
+    var pos=[],nor=[],planes=[];
+    F.forEach(function(f){
+      var A=f[0],B=f[1],Cc=f[2],u=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],v=[Cc[0]-A[0],Cc[1]-A[1],Cc[2]-A[2]];
+      var n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(n[0],n[1],n[2]);n=[n[0]/l,n[1]/l,n[2]/l];
+      var flip=(n[0]*A[0]+n[1]*(A[1]+.25)+n[2]*A[2])<0; if(flip)n=[-n[0],-n[1],-n[2]];
+      planes.push(n[0],n[1],n[2],n[0]*A[0]+n[1]*A[1]+n[2]*A[2]);
+      for(var k=1;k<f.length-1;k++){var tri=flip?[f[0],f[k+1],f[k]]:[f[0],f[k],f[k+1]];tri.forEach(function(p){pos.push(p[0],p[1],p[2]);nor.push(n[0],n[1],n[2]);});}
+    });
+    NPL=planes.length/4; nVerts=pos.length/3;
+    try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true});}catch(e){gl=null;}
+    if(!gl)return;
+    var vs='attribute vec3 aP,aN;uniform mat3 uR;uniform vec2 uC,uRes;uniform float uS;varying vec3 vP,vN;void main(){vec3 p=uR*aP;vP=aP;vN=aN;vec2 px=vec2(uC.x+p.x*uS,uC.y-p.y*uS);gl_Position=vec4(px.x/uRes.x*2.-1.,1.-px.y/uRes.y*2.,-p.z*.4,1.);}';
+    var fs='precision highp float;const int NP='+NPL+';uniform vec4 uPl[NP];uniform sampler2D uT;uniform mat3 uR,uRT;uniform vec2 uRes,uCov,uC;uniform float uFill,uDpr,uS,uEnd;varying vec3 vP,vN;'+
+      'vec3 film(vec2 uv){uv=(uv-.5)*uCov+.5;uv=abs(uv);uv=1.-abs(1.-uv);return texture2D(uT,uv).rgb;}'+
+      /* what a ray leaving the stone sees: the film behind it, plus a dark studio with a few hard lights */
+      'vec3 env(vec3 dobj,vec2 suv){vec3 d=uR*dobj;'+
+        'vec3 f=film(suv+d.xy*vec2(uRes.y/uRes.x,1.)*.42);f*=f;float wf=smoothstep(-.15,.55,-d.z);'+
+        'float top=smoothstep(.5,.82,d.y)*1.5;'+
+        'float key=smoothstep(.9,.985,dot(d,normalize(vec3(.28,.42,.86))))*5.;'+
+        'float rim=smoothstep(.93,.99,dot(d,normalize(vec3(-.78,.22,.58))))*3.5;'+
+        'float low=smoothstep(.95,.995,dot(d,normalize(vec3(.5,-.6,.62))))*2.5;'+
+        'float bar=smoothstep(.03,.0,abs(d.y-.18-d.x*.3))*smoothstep(.2,.6,d.z)*1.2;'+
+        'return f*wf*1.25+vec3(1.,.97,1.)*(top+key+rim+low+bar)+vec3(.02,.015,.05);}'+
+      'void main(){vec2 suv=gl_FragCoord.xy/(uRes*uDpr);vec3 n=normalize(vN);vec3 d=uRT*vec3(0.,0.,-1.);'+
+        'float cosi=max(dot(-d,n),0.);float fr=.17+.83*pow(1.-cosi,5.);'+
+        'vec3 col=env(reflect(d,n),suv)*fr;'+
+        'vec3 rd=refract(d,n,1./2.42),ro=vP-n*.0005,nh=n;float len=0.;float outF=0.;'+
+        'for(int b=0;b<6;b++){float tm=1e4;'+
+          'for(int i=0;i<NP;i++){vec4 pl=uPl[i];float dn=dot(pl.xyz,rd);if(dn>1e-4){float t=(pl.w-dot(pl.xyz,ro))/dn;if(t>1e-4&&t<tm){tm=t;nh=pl.xyz;}}}'+
+          'ro+=rd*tm;len+=tm;vec3 o=refract(rd,-nh,2.42);if(dot(o,o)>.5){outF=1.;break;}rd=reflect(rd,nh);ro-=nh*.0005;}'+
+        'vec3 oR=refract(rd,-nh,2.37),oG=refract(rd,-nh,2.42),oB=refract(rd,-nh,2.49);'+
+        'if(dot(oR,oR)<.5)oR=rd;if(dot(oG,oG)<.5)oG=rd;if(dot(oB,oB)<.5)oB=rd;'+
+        'vec3 tr=vec3(env(oR,suv).r,env(oG,suv).g,env(oB,suv).b)*mix(.55,1.,outF);'+
+        'tr*=exp(-len*vec3(.62,.80,.03)*1.3);'+                 /* Stan-purple body colour, deeper where the path is longer */
+        'col+=tr*(1.-fr);col=col/(1.+col*.22);col=pow(col,vec3(.4545));col*=vec3(1.02,.98,1.08);'+
+        'float lum=dot(col,vec3(.3,.5,.2));'+
+        'float rr=distance(gl_FragCoord.xy/uDpr,vec2(uC.x,uRes.y-uC.y))/uRes.y;float rad=uFill*1.75;'+
+        'float clr=uFill<=0.?0.:1.-smoothstep(rad-.34,rad,rr);'+   /* the glass clears from the centre outward */
+        'float a=mix(1.,clamp(lum*lum*.32,0.,.34),clr)*(1.-uEnd);'+
+        'gl_FragColor=vec4(col*a,a);}';
+    function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(o));return null;}return o;}
+    var v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);if(!v||!f){gl=null;return;}
+    prog=gl.createProgram();gl.attachShader(prog,v);gl.attachShader(prog,f);gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));gl=null;return;}
+    gl.useProgram(prog);
+    [['aP',pos],['aN',nor]].forEach(function(x){var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(x[1]),gl.STATIC_DRAW);var l=gl.getAttribLocation(prog,x[0]);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0);});
+    ['uR','uRT','uC','uRes','uS','uT','uCov','uFill','uDpr','uEnd'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n);});
+    gl.uniform4fv(gl.getUniformLocation(prog,'uPl[0]'),new Float32Array(planes));
+    tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([60,40,30,255]));
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.disable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+  })();
+  function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(gl)gl.viewport(0,0,cv.width,cv.height);}
+  size();addEventListener('resize',size);
+  function ss(a,b,t){t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t);}
+  function hull(pts){pts.sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});var cr=function(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);},lo=[],up=[],i;
+    for(i=0;i<pts.length;i++){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],pts[i])<=0)lo.pop();lo.push(pts[i]);}
+    for(i=pts.length-1;i>=0;i--){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],pts[i])<=0)up.pop();up.push(pts[i]);}
+    lo.pop();up.pop();return lo.concat(up);}
+  var clipOn=false, END=1.2;   /* the next section sits still, pinned to the screen, until scroll reaches END screens */
+  function frame(t){
+    if(lenis)lenis.raf(t);
+    var y=scrollY, target=Math.max(0,Math.min(1,(y-H*.08)/(H*(END-.08))));
+    cur+=(target-cur)*.14; if(Math.abs(target-cur)<.0004)cur=target;
+    var p=cur, on=p>0&&p<1;
+    if(on!==shown){cv.style.display=on?'block':'none';shown=on;}
+    veil.style.display=(p>0&&y<H*(END+.05))?'block':'none';
+    /* hold the next section in its final place while the gem works; release exactly when the hero un-pins */
+    var hold=Math.min(0,y-H*END); next.style.transform=hold<0?'translate3d(0,'+hold.toFixed(1)+'px,0)':'';
+    if(p>=1){if(clipOn){next.style.clipPath='';veil.style.clipPath='';clipOn=false;}}
+    else{
+      clipOn=true;
+      var R0=Math.sqrt(W*W/4+H*H/4), sEnd=R0/.5*1.08;
+      var s=sEnd*Math.pow(p,2.5)+Math.min(W,H)*.05*ss(0,.06,p);
+      var cy=H+s*.1+(H*.5-(H+s*.1))*ss(.1,.82,p), cx=W/2;
+      var tilt=(14+76*ss(.2,.88,p))*Math.PI/180, spin=(-34+70*ss(0,1,p))*Math.PI/180+t*.00005;
+      var fill=ss(.6,.97,p), end=ss(.84,.985,p);
+      var cs=Math.cos(spin),sn=Math.sin(spin),ct=Math.cos(tilt),st=Math.sin(tilt);
+      var m=[cs,st*sn,-ct*sn, 0,ct,st, sn,-st*cs,ct*cs], mt=[m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]];
+      if(gl){
+        if(on){
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          if(vid.readyState>=2){try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,vid);}catch(e){}}
+          var A=W/H,Av=(vid.videoWidth||4)/(vid.videoHeight||3);
+          gl.uniformMatrix3fv(U.uR,false,new Float32Array(m));gl.uniformMatrix3fv(U.uRT,false,new Float32Array(mt));
+          gl.uniform2f(U.uC,cx,cy);gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uS,s);gl.uniform1f(U.uDpr,cv.width/W);
+          gl.uniform2f(U.uCov,A>Av?1:A/Av,A>Av?Av/A:1);gl.uniform1f(U.uFill,fill);gl.uniform1f(U.uEnd,end);gl.uniform1i(U.uT,0);
+          gl.drawArrays(gl.TRIANGLES,0,nVerts);
+        }
+        var hl=hull(VERTS.map(function(v){var px=m[0]*v[0]+m[3]*v[1]+m[6]*v[2],py=m[1]*v[0]+m[4]*v[1]+m[7]*v[2];return [cx+px*s*.99,cy-py*s*.99];}));
+        var poly=fill>0?'polygon('+hl.map(function(q){return q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px';}).join(',')+')':'circle(0px at 50% 50%)';
+        veil.style.clipPath=poly;next.style.clipPath=poly;
+      }else{
+        var r0=Math.sqrt(W*W/4+H*H/4)*1.03*ss(.45,1,p), cc='circle('+r0.toFixed(1)+'px at 50% '+(H*.5).toFixed(1)+'px)';
+        next.style.clipPath=cc;veil.style.clipPath=cc;
+      }
+    }
+    /* hero settles back as the diamond takes over */
+    var q=Math.min(1,y/H);
+    film.style.transform='scale('+(1+q*.06)+')';
+    if(y>H*1.25){if(!vid.paused)vid.pause();}else if(vid.paused&&started&&!root.classList.contains('lock'))play();
+    /* dominoes drift inside their frame */
+    var fr=fig.getBoundingClientRect();
+    if(fr.bottom>0&&fr.top<H){var k2=(fr.top+fr.height/2-H/2)/H;dom.style.transform='translate3d(0,'+(-6+k2*-5).toFixed(2)+'%,0)';}
+    /* fluid ink edge: a hump that leads the details section in and settles flat */
+    var dr=deep.getBoundingClientRect();
+    if(dr.top<H*1.4&&dr.top>-H*.2){
+      var dp=Math.max(0,Math.min(1,(H-dr.top)/H)), vel=y-lastY;
+      var tgt=Math.pow(1-dp,1.15)*.78+Math.max(-.2,Math.min(.34,vel/55));
+      wv=wv*.84+(tgt-wa)*.07; wa+=wv; var a=Math.max(0,Math.min(1,wa));
+      wx+=((46+Math.max(-9,Math.min(9,vel*.25)))-wx)*.06;
+      var yL=100-a*20,yC=100-a*100,yR=100-a*32,cx=wx;
+      wave.setAttribute('d','M0,100 L0,'+yL.toFixed(2)+' C'+(cx*.45).toFixed(2)+','+yL.toFixed(2)+' '+(cx*.62).toFixed(2)+','+yC.toFixed(2)+' '+cx.toFixed(2)+','+yC.toFixed(2)+' C'+(cx+(100-cx)*.4).toFixed(2)+','+yC.toFixed(2)+' '+(cx+(100-cx)*.55).toFixed(2)+','+yR.toFixed(2)+' 100,'+yR.toFixed(2)+' L100,100 Z');
+    }
+    lastY=y;
+    var hr=dh.getBoundingClientRect();
+    if(hr.top<H&&hr.bottom>0){var qn=Math.max(0,Math.min(1,(H*.9-hr.top)/(H*.5)))*(words.length+.6);
+      for(var wi=0;wi<words.length;wi++){var o=Math.max(0,Math.min(1,qn-wi));words[wi].style.opacity=(.13+.87*o).toFixed(3);}}
+    requestAnimationFrame(frame);
+  }
+  var wa=.78,wv=0,wx=46,lastY=scrollY;
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
